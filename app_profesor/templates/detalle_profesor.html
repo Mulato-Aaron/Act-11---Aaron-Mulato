@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ profesor.nombre_profesor }} {{ profesor.apellido_profesor }} | Preparatoria{% endblock %}
+
+{% block contenido %}
+<article class="item-detail">
+    <div class="item-banner">
+        <div class="detail-placeholder">🧑‍🏫</div>
+        <div class="item-info">
+            <h1>{{ profesor.nombre_profesor }} {{ profesor.apellido_profesor }}</h1>
+            <h3>Especialidad: {{ profesor.especialidad }}</h3>
+            <p>Correo: {{ profesor.correo_profesor }}</p>
+            <p>Teléfono: {{ profesor.telefono|default:"No especificado" }}</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_profesor:editar_profesor' profesor.id %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'app_profesor:borrar_profesor' profesor.id %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+
+    <section class="related-section">
+        <h2>Cursos Impartidos</h2>
+        {% if profesor.cursos_impartidos.all %}
+        <ul class="related-list">
+            {% for curso in profesor.cursos_impartidos.all %}
+            <li><a href="{% url 'app_curso:detalle_curso' curso.id %}">{{ curso.nombre_curso }}</a> ({{ curso.duracion_horas }} horas)</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este profesor no tiene cursos asignados.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

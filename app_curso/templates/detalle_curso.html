@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ curso.nombre_curso }} | Preparatoria{% endblock %}
+
+{% block contenido %}
+<article class="item-detail">
+    <div class="item-banner">
+        <div class="detail-placeholder">📚</div>
+        <div class="item-info">
+            <h1>{{ curso.nombre_curso }}</h1>
+            <p><strong>Descripción:</strong> {{ curso.descripcion|default:"Sin descripción." }}</p>
+            <p><strong>Duración:</strong> {{ curso.duracion_horas }} horas</p>
+            <p><strong>Fecha de inicio:</strong> {{ curso.fecha_inicio|date:"d M Y" }}</p>
+            <p><strong>Fecha de fin:</strong> {{ curso.fecha_fin|date:"d M Y" }}</p>
+            <p><strong>Profesor asignado:</strong>
+                {% if curso.id_profesor %}
+                    <a href="{% url 'app_profesor:detalle_profesor' curso.id_profesor.id %}">
+                        {{ curso.id_profesor.nombre_profesor }} {{ curso.id_profesor.apellido_profesor }}
+                    </a>
+                {% else %}
+                    Sin asignar
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_curso:editar_curso' curso.id %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'app_curso:borrar_curso' curso.id %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+</article>
+{% endblock %}

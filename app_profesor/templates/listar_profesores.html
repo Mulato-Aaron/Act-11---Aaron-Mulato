@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block titulo %}Profesores | Preparatoria{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Profesores Registrados</h2>
+    <a href="{% url 'app_profesor:crear_profesor' %}" class="btn btn-primary">+ Agregar Profesor</a>
+</div>
+
+<ul class="item-grid">
+    {% for profesor in profesores %}
+    <li class="item-card">
+        <a href="{% url 'app_profesor:detalle_profesor' profesor.id %}">
+            <div class="item-placeholder">🧑‍🏫</div>
+            <h3>{{ profesor.nombre_profesor }} {{ profesor.apellido_profesor }}</h3>
+            <p class="item-info">{{ profesor.especialidad }}</p>
+            <p class="item-info">{{ profesor.correo_profesor }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-items">No hay profesores registrados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

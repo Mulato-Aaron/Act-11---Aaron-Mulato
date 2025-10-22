@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Profesor | Preparatoria{% endblock %}
+
+{% block contenido %}
+<h2>¿Estás seguro de que quieres borrar a "{{ profesor.nombre_profesor }} {{ profesor.apellido_profesor }}"?</h2>
+<p>Esta acción no se puede deshacer. Los cursos asignados a este profesor no se borrarán, pero su campo de profesor quedará en blanco.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, Borrar</button>
+        <a href="{% url 'app_profesor:detalle_profesor' profesor.id %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}
